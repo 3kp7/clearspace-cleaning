@@ -1,11 +1,977 @@
----
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+---
+const services = [
+  {
+    number: "01",
+    title: "Regular Home Cleaning",
+    description: "Keep your home fresh and comfortable with reliable scheduled cleaning.",
+    icon: "✳",
+  },
+  {
+    number: "02",
+    title: "Deep Cleaning",
+    description: "A detailed top-to-bottom clean for the spaces that need extra attention.",
+    icon: "✧",
+  },
+  {
+    number: "03",
+    title: "End of Tenancy",
+    description: "Detailed property cleaning designed for a smooth move-out.",
+    icon: "⌂",
+  },
+  {
+    number: "04",
+    title: "Office Cleaning",
+    description: "Clean, organised workspaces for productive teams and businesses.",
+    icon: "▦",
+  },
+];
 ---
 
-<Layout>
-	<Welcome />
-</Layout>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Professional home, deep and office cleaning services. Discover a cleaner, more comfortable space with ClearSpace Cleaning." />
+    <meta name="theme-color" content="#f8f8f4" />
+    <title>ClearSpace Cleaning | A Cleaner Space, A Better Day</title>
+  </head>
+
+  <body>
+    <header class="header">
+      <a class="logo" href="#">
+        <span class="logo-icon">C</span>
+        <span>clearspace<span class="logo-light">.</span></span>
+      </a>
+
+      <nav class="nav">
+        <a href="#services">Services</a>
+        <a href="#about">About us</a>
+        <a href="#process">How it works</a>
+      </nav>
+
+      <a class="header-cta" href="#contact">Get a free quote ↗</a>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-content">
+          <span class="eyebrow">
+            <span class="status-dot"></span>
+            YOUR SPACE, OUR PRIORITY
+          </span>
+
+          <h1>A cleaner space.<br />A <span>better day.</span></h1>
+
+          <p>
+            Professional cleaning services that give you more time
+            to enjoy the things that matter. We take care of the mess.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#contact" class="button-primary">
+              Get your free quote <span>↗</span>
+            </a>
+            <a href="#services" class="button-secondary">
+              Explore services ↓
+            </a>
+          </div>
+
+          <div class="hero-proof">
+            <div class="proof-icon">✦</div>
+            <div>
+              <strong>A fresh start begins here.</strong>
+              <span>Residential & commercial cleaning</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-image">
+          <img
+            src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=85"
+            alt="Bright, clean and beautifully organised modern living room"
+          />
+          <div class="image-label">
+            <span class="label-icon">✳</span>
+            <div>
+              <strong>Feel good at home.</strong>
+              <span>We'll handle the cleaning.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="trust-strip">
+        <span>MADE FOR A FRESHER EVERYDAY</span>
+        <span>✳ Residential cleaning</span>
+        <span>✳ Deep cleaning</span>
+        <span>✳ Commercial spaces</span>
+      </section>
+
+      <section class="services section" id="services">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">WHAT WE DO</span>
+            <h2>Cleaning that fits<br />your <span>everyday.</span></h2>
+          </div>
+          <p>
+            From everyday tidying to a complete deep clean,
+            we help make your space somewhere you love to be.
+          </p>
+        </div>
+
+        <div class="service-grid">
+          {services.map((service) => (
+            <article class="service-card">
+              <div class="service-top">
+                <span class="service-icon">{service.icon}</span>
+                <span class="service-number">{service.number}</span>
+              </div>
+              <h3>{service.title}</h3>
+              <p>{service.description}</p>
+              <a href="#contact">Enquire about this service ↗</a>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section class="about section" id="about">
+        <div class="about-image">
+          <img
+            src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=1000&q=85"
+            alt="Professional cleaning equipment and supplies"
+          />
+        </div>
+
+        <div class="about-content">
+          <span class="eyebrow">THE CLEARSPACE DIFFERENCE</span>
+          <h2>It's more than<br />just <span>cleaning.</span></h2>
+          <p>
+            Your time is valuable. Your home is personal.
+            We believe professional cleaning should make
+            everyday life simpler, fresher and more comfortable.
+          </p>
+
+          <div class="benefit">
+            <span>✓</span>
+            <div>
+              <strong>Attention to detail</strong>
+              <p>Careful cleaning with attention to the little things.</p>
+            </div>
+          </div>
+
+          <div class="benefit">
+            <span>✓</span>
+            <div>
+              <strong>Flexible scheduling</strong>
+              <p>Cleaning appointments that work around your day.</p>
+            </div>
+          </div>
+
+          <div class="benefit">
+            <span>✓</span>
+            <div>
+              <strong>Clear communication</strong>
+              <p>Simple enquiries and straightforward service information.</p>
+            </div>
+          </div>
+
+          <a href="#contact" class="button-primary about-button">
+            Let's talk about your space ↗
+          </a>
+        </div>
+      </section>
+
+      <section class="process section" id="process">
+        <div class="center-heading">
+          <span class="eyebrow">SIMPLE FROM START TO FINISH</span>
+          <h2>Three steps to a <span>fresher space.</span></h2>
+        </div>
+
+        <div class="process-grid">
+          <article>
+            <span class="process-number">01</span>
+            <h3>Tell us what you need</h3>
+            <p>Share your space, cleaning requirements and preferred schedule.</p>
+          </article>
+          <article>
+            <span class="process-number">02</span>
+            <h3>Receive your quote</h3>
+            <p>We'll discuss your requirements and provide a suitable quotation.</p>
+          </article>
+          <article>
+            <span class="process-number">03</span>
+            <h3>Enjoy the difference</h3>
+            <p>Let the cleaning take care of itself while you focus on your day.</p>
+          </article>
+        </div>
+      </section>
+
+      
+<section class="contact section" id="contact">
+  <div class="contact-content">
+    <span class="eyebrow">YOUR FRESH START</span>
+    <h2>Ready for a<br />little more <span>breathing room?</span></h2>
+    <p>
+      Tell us about your space and cleaning requirements.
+      We'll get back to you with the next steps.
+    </p>
+
+    <form
+      name="quote-request"
+      method="POST"
+      data-netlify="true"
+      netlify-honeypot="bot-field"
+      class="quote-form"
+    >
+      <input type="hidden" name="form-name" value="quote-request" />
+
+      <p hidden>
+        <label>
+          Don't fill this out:
+          <input name="bot-field" />
+        </label>
+      </p>
+
+      <label for="customer-name">Your name</label>
+      <input
+        id="customer-name"
+        type="text"
+        name="name"
+        placeholder="John Smith"
+        required
+      />
+
+      <label for="customer-email">Email address</label>
+      <input
+        id="customer-email"
+        type="email"
+        name="email"
+        placeholder="john@example.com"
+        required
+      />
+
+      <label for="cleaning-service">What do you need?</label>
+      <select id="cleaning-service" name="service" required>
+        <option value="">Select a service</option>
+        <option>Regular home cleaning</option>
+        <option>Deep cleaning</option>
+        <option>End of tenancy</option>
+        <option>Office cleaning</option>
+        <option>Other</option>
+      </select>
+
+      <label for="customer-message">Tell us about your space</label>
+      <textarea
+        id="customer-message"
+        name="message"
+        placeholder="Describe your cleaning requirements..."
+        rows="4"
+        required
+      ></textarea>
+
+      <button type="submit" class="button-light">
+        Request a free quote ↗
+      </button>
+    </form>
+
+    <small>Demonstration website. Business contact details will be configured before launch.</small>
+  </div>
+
+  <div class="contact-decoration">✳</div>
+</section>
+
+    </main>
+
+    <footer class="footer">
+      <a class="logo" href="#">
+        <span class="logo-icon">C</span>
+        <span>clearspace<span class="logo-light">.</span></span>
+      </a>
+      <p>Making everyday spaces feel better.</p>
+      <span>© 2026 ClearSpace Cleaning · Demo concept</span>
+    </footer>
+  </body>
+</html>
+
+<style>
+  :global(*) {
+    box-sizing: border-box;
+  }
+
+  :global(html) {
+    scroll-behavior: smooth;
+  }
+
+  :global(body) {
+    margin: 0;
+    background: #f8f8f4;
+    color: #20352d;
+    font-family: Arial, Helvetica, sans-serif;
+  }
+
+  :global(a) {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .header {
+    height: 84px;
+    padding: 0 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #e9ebe4;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 23px;
+    font-weight: 750;
+    letter-spacing: -1px;
+  }
+
+  .logo-icon {
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    border-radius: 11px;
+    color: white;
+    background: #285943;
+  }
+
+  .logo-light {
+    color: #91a98c;
+  }
+
+  .nav {
+    display: flex;
+    gap: 35px;
+    color: #67746c;
+    font-size: 13px;
+  }
+
+  .nav a:hover {
+    color: #285943;
+  }
+
+  .header-cta {
+    padding: 13px 19px;
+    background: #285943;
+    color: white;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .hero {
+    min-height: 620px;
+    padding: 65px 7% 75px;
+    display: grid;
+    grid-template-columns: 0.95fr 1.05fr;
+    gap: 65px;
+    align-items: center;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 10px;
+    font-weight: 750;
+    letter-spacing: 2px;
+    color: #718477;
+  }
+
+  .status-dot {
+    height: 7px;
+    width: 7px;
+    border-radius: 50%;
+    background: #83a77d;
+  }
+
+  h1 {
+    font-size: clamp(48px, 5.5vw, 76px);
+    letter-spacing: -4px;
+    line-height: 1.08;
+    margin: 26px 0 20px;
+  }
+
+  h1 span, h2 span {
+    color: #789879;
+  }
+
+  .hero-content > p {
+    max-width: 410px;
+    color: #748078;
+    font-size: 15px;
+    line-height: 1.9;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 23px;
+    margin-top: 32px;
+  }
+
+  .button-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 15px;
+    background: #285943;
+    color: white;
+    padding: 17px 22px;
+    border-radius: 5px;
+    font-size: 13px;
+    font-weight: 650;
+    transition: background .2s;
+  }
+
+  .button-primary:hover, .header-cta:hover {
+    background: #183d2d;
+  }
+
+  .button-secondary {
+    font-size: 13px;
+    font-weight: 600;
+    color: #52685b;
+  }
+
+  .hero-proof {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-top: 48px;
+  }
+
+  .proof-icon {
+    height: 42px;
+    width: 42px;
+    border-radius: 50%;
+    background: #e8eee4;
+    display: grid;
+    place-items: center;
+    color: #477653;
+  }
+
+  .hero-proof strong, .hero-proof span {
+    display: block;
+    font-size: 12px;
+  }
+
+  .hero-proof span {
+    color: #849087;
+    margin-top: 5px;
+  }
+
+  .hero-image {
+    height: 440px;
+    position: relative;
+  }
+
+  .hero-image > img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 7px;
+  }
+
+  .image-label {
+    position: absolute;
+    bottom: 22px;
+    left: -28px;
+    background: white;
+    padding: 17px 20px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    box-shadow: 0 10px 35px #20352d18;
+    border-radius: 5px;
+  }
+
+  .label-icon {
+    width: 36px;
+    height: 36px;
+    background: #edf2e9;
+    color: #537b56;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+  }
+
+  .image-label strong, .image-label span {
+    display: block;
+    font-size: 12px;
+  }
+
+  .image-label div span {
+    color: #89938b;
+    margin-top: 5px;
+  }
+
+  .trust-strip {
+    min-height: 76px;
+    padding: 20px 7%;
+    background: #edf0e8;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    color: #526a58;
+    font-size: 12px;
+    flex-wrap: wrap;
+  }
+
+  .trust-strip > span:first-child {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    font-weight: 750;
+    color: #829083;
+  }
+
+  .section {
+    padding: 105px 7%;
+  }
+
+  .section-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 30px;
+    margin-bottom: 43px;
+  }
+
+  h2 {
+    font-size: clamp(36px, 4vw, 51px);
+    letter-spacing: -2.5px;
+    line-height: 1.15;
+    margin: 18px 0 0;
+  }
+
+  .section-heading > p {
+    max-width: 340px;
+    font-size: 14px;
+    line-height: 1.9;
+    color: #7b877f;
+  }
+
+  .service-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 17px;
+  }
+
+  .service-card {
+    padding: 25px 21px;
+    background: white;
+    border: 1px solid #edf0e9;
+    border-radius: 6px;
+    min-height: 245px;
+    transition: transform .2s, box-shadow .2s;
+  }
+
+  .service-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px #20352d0b;
+  }
+
+  .service-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .service-icon {
+    width: 39px;
+    height: 39px;
+    display: grid;
+    place-items: center;
+    background: #edf2e9;
+    color: #477653;
+    border-radius: 6px;
+    font-size: 21px;
+  }
+
+  .service-number {
+    font-size: 11px;
+    color: #a5afa4;
+  }
+
+  .service-card h3 {
+    font-size: 16px;
+    margin: 29px 0 10px;
+  }
+
+  .service-card p {
+    color: #829087;
+    font-size: 12px;
+    line-height: 1.8;
+    min-height: 62px;
+  }
+
+  .service-card > a {
+    font-size: 11px;
+    font-weight: 700;
+    color: #477653;
+  }
+
+  .about {
+    background: #eef1e9;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 85px;
+  }
+
+  .about-image {
+    height: 500px;
+  }
+
+  .about-image img {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+    border-radius: 6px;
+  }
+
+  .about-content > p {
+    color: #78847c;
+    font-size: 14px;
+    line-height: 1.9;
+    margin: 25px 0;
+  }
+
+  .benefit {
+    display: flex;
+    align-items: start;
+    gap: 13px;
+    margin: 19px 0;
+  }
+
+  .benefit > span {
+    width: 23px;
+    height: 23px;
+    display: grid;
+    place-items: center;
+    color: #477653;
+    background: white;
+    border-radius: 50%;
+    font-size: 12px;
+  }
+
+  .benefit strong {
+    font-size: 13px;
+  }
+
+  .benefit p {
+    color: #7b877f;
+    font-size: 12px;
+    margin: 5px 0 0;
+  }
+
+  .about-button {
+    margin-top: 20px;
+  }
+
+  .center-heading {
+    text-align: center;
+  }
+
+  .center-heading h2 {
+    font-size: clamp(32px, 4vw, 46px);
+  }
+
+  .process-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 50px;
+    margin-top: 65px;
+  }
+
+  .process-grid article {
+    border-top: 1px solid #dce3d8;
+    padding-top: 22px;
+  }
+
+  .process-number {
+    font-size: 12px;
+    color: #86a083;
+    font-weight: 700;
+  }
+
+  .process-grid h3 {
+    font-size: 18px;
+    margin: 19px 0 10px;
+  }
+
+  .process-grid p {
+    font-size: 13px;
+    line-height: 1.8;
+    color: #849087;
+  }
+
+  .contact {
+    margin: 0 7% 90px;
+    padding: 65px;
+    width: 86%;
+    background: #285943;
+    color: white;
+    border-radius: 7px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .contact .eyebrow {
+    color: #c1d1c2;
+  }
+
+  .contact h2 {
+    font-size: clamp(35px, 4vw, 52px);
+    position: relative;
+    z-index: 1;
+  }
+
+  .contact h2 span {
+    color: #c1d6ad;
+  }
+
+  .contact-content > p {
+    max-width: 400px;
+    color: #d2dfd3;
+    font-size: 13px;
+    line-height: 1.8;
+    margin: 20px 0 25px;
+  }
+
+  .button-light {
+    display: inline-block;
+    background: #f8f8f4;
+    color: #285943;
+    padding: 16px 22px;
+    border-radius: 5px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .contact small {
+    display: block;
+    color: #c1d1c2;
+    margin-top: 18px;
+    font-size: 10px;
+  }
+
+  .contact-decoration {
+    font-size: 230px;
+    color: #ffffff12;
+    position: absolute;
+    right: 45px;
+    top: 15px;
+  }
+
+  .footer {
+    padding: 30px 7%;
+    border-top: 1px solid #e7ebe4;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .footer .logo {
+    font-size: 18px;
+  }
+
+  .footer .logo-icon {
+    height: 29px;
+    width: 29px;
+  }
+
+  .footer p, .footer > span {
+    font-size: 11px;
+    color: #849087;
+  }
+
+.quote-form {
+  width: 100%;
+  max-width: 430px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  position: relative;
+  z-index: 2;
+}
+
+.quote-form label {
+  color: #e0e9df;
+  font-size: 12px;
+  font-weight: 600;
+  margin-top: 5px;
+}
+
+.quote-form input,
+.quote-form select,
+.quote-form textarea {
+  width: 100%;
+  padding: 13px 14px;
+  border: 1px solid #ffffff35;
+  border-radius: 5px;
+  background: #ffffff12;
+  color: white;
+  font: inherit;
+  font-size: 13px;
+  outline: none;
+}
+
+.quote-form input::placeholder,
+.quote-form textarea::placeholder {
+  color: #d0ddd0a0;
+}
+
+.quote-form select option {
+  color: #20352d;
+  background: white;
+}
+
+.quote-form input:focus,
+.quote-form select:focus,
+.quote-form textarea:focus {
+  border-color: #c1d6ad;
+}
+
+.quote-form textarea {
+  resize: vertical;
+}
+
+.quote-form button {
+  border: none;
+  cursor: pointer;
+  margin-top: 8px;
+}
+
+
+  @media (max-width: 900px) {
+    .hero {
+      gap: 30px;
+      padding-left: 5%;
+      padding-right: 5%;
+    }
+
+    .service-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .about {
+      gap: 35px;
+    }
+  }
+
+  @media (max-width: 650px) {
+    .header {
+      height: 70px;
+      padding: 0 5%;
+    }
+
+    .nav {
+      display: none;
+    }
+
+    .header-cta {
+      padding: 11px 12px;
+      font-size: 11px;
+    }
+
+    .logo {
+      font-size: 19px;
+    }
+
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      padding: 55px 5% 65px;
+      gap: 35px;
+    }
+
+    h1 {
+      font-size: 54px;
+      letter-spacing: -3px;
+    }
+
+    .hero-image {
+      height: 310px;
+    }
+
+    .image-label {
+      left: 12px;
+      bottom: 12px;
+    }
+
+    .trust-strip {
+      justify-content: flex-start;
+      padding: 22px 5%;
+    }
+
+    .trust-strip > span:first-child {
+      width: 100%;
+    }
+
+    .section {
+      padding: 70px 5%;
+    }
+
+    .section-heading {
+      display: block;
+    }
+
+    .section-heading > p {
+      margin-top: 20px;
+    }
+
+    .service-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .about {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 35px;
+    }
+
+    .about-image {
+      height: 300px;
+    }
+
+    .process-grid {
+      grid-template-columns: 1fr;
+      gap: 25px;
+      margin-top: 40px;
+    }
+
+    .contact {
+      margin: 0 5% 60px;
+      width: 90%;
+      padding: 42px 25px;
+    }
+
+    .contact-decoration {
+      font-size: 130px;
+      right: -15px;
+      top: 15px;
+    }
+
+    .footer {
+      padding: 25px 5%;
+    }
+  }
+</style>
